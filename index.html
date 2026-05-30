@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Body - KingsPower Fitness Tracker</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, #000 0%, #1a1a1a 100%);
+    color: #FFD700;
+    text-align: center;
+    padding: 30px 20px;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+    border-bottom: 3px solid #FFD700;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+header small {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.container {
+    max-width: 700px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: linear-gradient(135deg, #1c1c1c 0%, #2a2a2a 100%);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #FFD700;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #FFD700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #FFD700;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: #FFC700;
+    transform: scale(1.02);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.progress {
+    background: #333;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 30px;
+    margin-top: 10px;
+    border: 2px solid #FFD700;
+}
+
+.progress-bar {
+    height: 30px;
+    background: linear-gradient(90deg, #FFD700, #FFC700);
+    width: 0%;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: black;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+h2 {
+    color: #FFD700;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+label:hover {
+    color: #FFD700;
+}
+
+label input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+    cursor: pointer;
+    accent-color: #FFD700;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.stat-box {
+    background: #333;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid #FFD700;
+}
+
+.stat-value {
+    font-size: 24px;
+    color: #FFD700;
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 5px;
+}
+
+.alert {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    background: #2a2a2a;
+    border-left: 4px solid #FFD700;
+}
+
+.alert.success {
+    background: #1a3a1a;
+    border-left-color: #00ff00;
+}
+
+.history {
+    background: #333;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    font-size: 12px;
+}
+
+.history-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #444;
+    color: #aaa;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 24px;
+    }
+    
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .card {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💪 Build Your Body</h1>
+    <small>KingsPower Fitness Tracker</small>
+</header>
+
+<div class="container">
+
+    <!-- Login Card -->
+    <div id="loginCard" class="card">
+        <h2>🔐 Login / Sign Up</h2>
+        <input id="username" type="text" placeholder="Enter your username" maxlength="30">
+        <button onclick="login()">Enter App</button>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="hidden">
+
+        <!-- Welcome Card -->
+        <div class="card">
+            <h2>👋 Welcome</h2>
+            <p id="welcome"></p>
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="currentWeight">0</div>
+                    <div class="stat-label">Current Weight</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="waterIntake">0</div>
+                    <div class="stat-label">Water (L)</div>
+                </div>
+            </div>
+            <button onclick="logout()" style="margin-top: 20px; background: #ff4444;">Logout</button>
+        </div>
+
+        <!-- Weight Tracker -->
+        <div class="card">
+            <h2>⚖️ Weight Tracker</h2>
+            <p>Goal: <strong>77kg → 81kg</strong></p>
+            
+            <input type="number" id="weightInput" placeholder="Current Weight (kg)" step="0.1" min="30" max="300">
+            <button onclick="saveWeight()">Save Weight</button>
+            
+            <div class="progress">
+                <div class="progress-bar" id="bar">
+                    <span id="percentage">0%</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 10px;"><strong>Current: <span id="weightText">77</span> kg</strong></p>
+            
+            <div class="history" id="weightHistory"></div>
+            <div id="weightAlert" class="alert hidden"></div>
+        </div>
+
+        <!-- Water Tracker -->
+        <div class="card">
+            <h2>💧 Water Tracker</h2>
+            <p>Stay hydrated! Daily goal: 3-4 litres</p>
+            
+            <input type="number" id="waterInput" placeholder="Water intake (Litres)" step="0.1" min="0" max="20">
+            <button onclick="saveWater()">Log Water</button>
+            
+            <p style="margin-top: 10px;"><strong>Today's Intake: <span id="waterDisplay">0</span> L</strong></p>
+            
+            <div class="history" id="waterHistory"></div>
+            <div id="waterAlert" class="alert hidden"></div>
+        </div>
+
+        <!-- Workout Checklist -->
+        <div class="card">
+            <h2>🏋️ Workout Checklist</h2>
+            <p style="font-size: 12px; color: #aaa; margin-bottom: 10px;">Track your weekly workouts</p>
+            
+            <label>
+                <input type="checkbox" id="pushDay" onchange="saveWorkout()">
+                <span>💥 Push Day</span>
+            </label>
+            <label>
+                <input type="checkbox" id="pullDay" onchange="saveWorkout()">
+                <span>🎣 Pull Day</span>
+            </label>
+            <label>
+                <input type="checkbox" id="legsDay" onchange="saveWorkout()">
+                <span>🦵 Legs Day</span>
+            </label>
+            <label>
+                <input type="checkbox" id="upperBody" onchange="saveWorkout()">
+                <span>💪 Upper Body</span>
+            </label>
+            
+            <p style="margin-top: 15px; font-size: 14px;"><strong>Completed: <span id="workoutCount">0</span>/4</strong></p>
+            <button onclick="resetWorkout()" style="background: #666;">Reset Checklist</button>
+        </div>
+
+        <!-- Progress Notes -->
+        <div class="card">
+            <h2>📝 Progress Notes</h2>
+            <textarea id="notes" placeholder="Write your fitness notes, achievements, and goals here..."></textarea>
+            <button onclick="saveNotes()">Save Notes</button>
+        </div>
+
+        <!-- Data Management -->
+        <div class="card">
+            <h2>⚙️ Data Management</h2>
+            <button onclick="exportData()" style="background: #4CAF50;">Export Data</button>
+            <button onclick="clearAllData()" style="background: #ff6666; margin-top: 10px;">Clear All Data</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// ===== LOGIN FUNCTIONS =====
+function login() {
+    let user = document.getElementById("username").value.trim();
+    
+    if (user === "") {
+        alert("⚠️ Please enter a username");
+        return;
+    }
+    
+    if (user.length < 3) {
+        alert("⚠️ Username must be at least 3 characters");
+        return;
+    }
+    
+    localStorage.setItem("username", user);
+    showApp();
+}
+
+function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+        localStorage.clear();
+        location.reload();
+    }
+}
+
+function showApp() {
+    let user = localStorage.getItem("username");
+    
+    if (user) {
+        document.getElementById("loginCard").classList.add("hidden");
+        document.getElementById("app").classList.remove("hidden");
+        document.getElementById("welcome").innerText = `Welcome back, ${user}! 🏋️`;
+        loadData();
+    }
+}
+
+// ===== WEIGHT TRACKER =====
+function saveWeight() {
+    let weight = parseFloat(document.getElementById("weightInput").value);
+    
+    if (isNaN(weight) || weight <= 0) {
+        alert("⚠️ Please enter a valid weight");
+        return;
+    }
+    
+    // Store weight with timestamp
+    let history = JSON.parse(localStorage.getItem("weightHistory")) || [];
+    history.push({
+        value: weight,
+        date: new Date().toLocaleString()
+    });
+    
+    // Keep only last 10 entries
+    if (history.length > 10) {
+        history.shift();
+    }
+    
+    localStorage.setItem("weight", weight);
+    localStorage.setItem("weightHistory", JSON.stringify(history));
+    
+    document.getElementById("weightInput").value = "";
+    loadData();
+    showAlert("weightAlert", "✅ Weight saved successfully!");
+}
+
+// ===== WATER TRACKER =====
+function saveWater() {
+    let water = parseFloat(document.getElementById("waterInput").value);
+    
+    if (isNaN(water) || water < 0) {
+        alert("⚠️ Please enter a valid amount");
+        return;
+    }
+    
+    let currentWater = parseFloat(localStorage.getItem("water")) || 0;
+    let newWater = currentWater + water;
+    
+    // Store water with timestamp
+    let history = JSON.parse(localStorage.getItem("waterHistory")) || [];
+    history.push({
+        value: water,
+        date: new Date().toLocaleString()
+    });
+    
+    // Keep only last 10 entries
+    if (history.length > 10) {
+        history.shift();
+    }
+    
+    localStorage.setItem("water", newWater);
+    localStorage.setItem("waterHistory", JSON.stringify(history));
+    
+    document.getElementById("waterInput").value = "";
+    loadData();
+    showAlert("waterAlert", `💧 Logged ${water}L! Total today: ${newWater}L`);
+}
+
+// ===== WORKOUT CHECKLIST =====
+function saveWorkout() {
+    let workouts = {
+        pushDay: document.getElementById("pushDay").checked,
+        pullDay: document.getElementById("pullDay").checked,
+        legsDay: document.getElementById("legsDay").checked,
+        upperBody: document.getElementById("upperBody").checked
+    };
+    
+    localStorage.setItem("workouts", JSON.stringify(workouts));
+    updateWorkoutCount();
+}
+
+function resetWorkout() {
+    document.getElementById("pushDay").checked = false;
+    document.getElementById("pullDay").checked = false;
+    document.getElementById("legsDay").checked = false;
+    document.getElementById("upperBody").checked = false;
+    saveWorkout();
+}
+
+function updateWorkoutCount() {
+    let count = 0;
+    if (document.getElementById("pushDay").checked) count++;
+    if (document.getElementById("pullDay").checked) count++;
+    if (document.getElementById("legsDay").checked) count++;
+    if (document.getElementById("upperBody").checked) count++;
+    
+    document.getElementById("workoutCount").innerText = count;
+}
+
+// ===== NOTES =====
+function saveNotes() {
+    let notes = document.getElementById("notes").value;
+    localStorage.setItem("notes", notes);
+    alert("✅ Notes saved!");
+}
+
+// ===== LOAD DATA =====
+function loadData() {
+    // Load weight
+    let weight = parseFloat(localStorage.getItem("weight")) || 77;
+    let percent = ((weight - 77) / (81 - 77)) * 100;
+    
+    if (percent < 0) percent = 0;
+    if (percent > 100) percent = 100;
+    
+    document.getElementById("bar").style.width = percent + "%";
+    document.getElementById("percentage").innerText = Math.round(percent) + "%";
+    document.getElementById("weightText").innerText = weight.toFixed(1);
+    document.getElementById("currentWeight").innerText = weight.toFixed(1) + " kg";
+    
+    // Load weight history
+    let weightHistory = JSON.parse(localStorage.getItem("weightHistory")) || [];
+    let weightHistoryHTML = "<strong>History:</strong>";
+    if (weightHistory.length > 0) {
+        weightHistory.slice().reverse().forEach(h => {
+            weightHistoryHTML += `<div class="history-item">${h.value}kg - ${h.date}</div>`;
+        });
+    }
+    document.getElementById("weightHistory").innerHTML = weightHistoryHTML;
+    
+    // Load water
+    let water = parseFloat(localStorage.getItem("water")) || 0;
+    document.getElementById("waterDisplay").innerText = water.toFixed(1);
+    document.getElementById("waterIntake").innerText = water.toFixed(1) + " L";
+    
+    // Load water history
+    let waterHistory = JSON.parse(localStorage.getItem("waterHistory")) || [];
+    let waterHistoryHTML = "<strong>History:</strong>";
+    if (waterHistory.length > 0) {
+        waterHistory.slice().reverse().forEach(h => {
+            waterHistoryHTML += `<div class="history-item">${h.value}L - ${h.date}</div>`;
+        });
+    }
+    document.getElementById("waterHistory").innerHTML = waterHistoryHTML;
+    
+    // Load workouts
+    let workouts = JSON.parse(localStorage.getItem("workouts")) || {};
+    document.getElementById("pushDay").checked = workouts.pushDay || false;
+    document.getElementById("pullDay").checked = workouts.pullDay || false;
+    document.getElementById("legsDay").checked = workouts.legsDay || false;
+    document.getElementById("upperBody").checked = workouts.upperBody || false;
+    updateWorkoutCount();
+    
+    // Load notes
+    document.getElementById("notes").value = localStorage.getItem("notes") || "";
+}
+
+// ===== ALERT HELPER =====
+function showAlert(elementId, message) {
+    let alert = document.getElementById(elementId);
+    alert.innerText = message;
+    alert.classList.remove("hidden");
+    alert.classList.add("success");
+    
+    setTimeout(() => {
+        alert.classList.add("hidden");
+    }, 3000);
+}
+
+// ===== DATA EXPORT =====
+function exportData() {
+    let username = localStorage.getItem("username");
+    let data = {
+        username: username,
+        weight: localStorage.getItem("weight"),
+        weightHistory: JSON.parse(localStorage.getItem("weightHistory") || "[]"),
+        water: localStorage.getItem("water"),
+        waterHistory: JSON.parse(localStorage.getItem("waterHistory") || "[]"),
+        workouts: JSON.parse(localStorage.getItem("workouts") || "{}"),
+        notes: localStorage.getItem("notes"),
+        exportDate: new Date().toLocaleString()
+    };
+    
+    let dataStr = JSON.stringify(data, null, 2);
+    let dataBlob = new Blob([dataStr], { type: "application/json" });
+    let url = URL.createObjectURL(dataBlob);
+    let link = document.createElement("a");
+    link.href = url;
+    link.download = `fitness-data-${username}-${Date.now()}.json`;
+    link.click();
+    
+    alert("✅ Data exported successfully!");
+}
+
+// ===== CLEAR ALL DATA =====
+function clearAllData() {
+    if (confirm("⚠️ Are you sure? This will delete all your data. This cannot be undone!")) {
+        if (confirm("This is your last warning. Continue?")) {
+            localStorage.clear();
+            location.reload();
+        }
+    }
+}
+
+// Initialize app
+showApp();
+
+</script>
+
+</body>
+</html>
